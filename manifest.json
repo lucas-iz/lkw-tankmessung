@@ -1,0 +1,11 @@
+{
+    "name": "Tank-Calc",
+    "icons": [{
+        "src": "images/icon2.png",
+        "sizes": "64x64",
+        "type": "image/png",
+        "density": 1
+    }],
+    "display": "standalone",
+    "orientation": "portrait"
+}

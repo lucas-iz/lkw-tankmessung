@@ -1,0 +1,88 @@
+form {
+    text-align: center;
+}
+input[type=number] {
+    width: 80%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    font-size: 15px;
+    background-color: white;
+    border: 1px solid #05224c;
+    text-align: center;
+}
+select {
+    width: 80%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    font-size: 15px;
+    background-color: white;
+    border: 1px solid #05224c;
+    text-align: center;
+}
+input[type=submit] {
+    width: 100%;
+    /* position: relative; */
+    font-size: 20px;
+    background-color: #05224c;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-decoration: none;
+    margin: 4px 2px;
+    cursor: pointer;
+    -webkit-border-radius:0;
+    -webkit-appearance: none;
+}
+.table {
+    width: 100%;
+    text-align: center;
+}
+th {
+    font-size: 18px;
+}
+body {
+    font-family: monospace;
+    text-align: center;
+    font-size: 15px
+}
+h1 {
+    border-bottom: 1px solid #000;
+    text-align: center;
+}
+hr {
+    height: 1px;
+    border-width: 0;
+    color: #05224c;
+    background-color: #05224c;
+}
+@media screen and (-webkit-min-device-pixel-ratio:0) { 
+    select, textarea, input,select:focus, textarea:focus, input:focus {
+    font-size: 16px;
+    }
+}
+.subtitle {
+    font-weight: bold;
+}
+input[type="radio"] {
+    display: none;
+}
+label {
+    display: inline-block;
+    padding: 5px 20px;
+    cursor: pointer;
+    background-color: rgba(18, 70, 143, 0.577);
+}
+.radio-wrapper {
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #05224c;
+    border-radius: 50px;
+}
+input[type="radio"]:checked + label {
+    background-color: #05224c;
+    color: white;
+}

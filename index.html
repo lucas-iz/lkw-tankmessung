@@ -1,0 +1,131 @@
+<html manifest="offlineData.appcache">
+
+<head>
+    <title>Tank-Berechnung</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+    <script src="script.js"></script>
+
+    <h1>Tankbef&uuml;llung</h1>
+
+    <form method="post" action="auswertung.php">
+        <input type="hidden" id="tank_data" name="tank_data">
+
+        <span class="subtitle">Kammergr&ouml;&szlig;e</span>
+        <br>
+
+        <table class="table">
+            <tr>
+                <td align="center">
+                    <div class="radio-wrapper">
+                        <input type="radio" id="tkw-radio" name="select_volume" value="tkw" onclick="setVolume()"
+                            checked="checked">
+                        <label for="tkw-radio" onclick="setVolume()">TKW</label>
+                        <input type="radio" id="container-radio" name="select_volume" value="container"
+                            onclick="setVolume()">
+                        <label for="container-radio" onclick="setVolume()">Container</label>
+                        <input type="radio" id="manuell-radio" name="select_volume" value="manuell"
+                            onclick="setVolume()">
+                        <label for="manuell-radio" onclick="setVolume()">Manuell</label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table id="table_tkw" class="table">
+            <tr>
+                <td align="center">
+                    <select id="tkw_list" name="tkw_options">
+                    </select>
+                </td>
+            </tr>
+            <tr id="kammer-row" style="display: none;">
+                <td align="center">
+                    <div id="kammer-auswahl" class="radio-wrapper">
+                        <!---- von JS gefüllt -->
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table id="table_container" class="table">
+            <tr>
+                <td align="center">
+                    <select id="container_list" name="container_options">
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <table id="table_manuell" class="table">
+            <tr>
+                <td colspan="2" align="center">
+                    <div class="radio-wrapper">
+                        <input type="radio" id="tkw_radius" name="tankradius" value="1" checked="checked"
+                            onclick="capacityChange()">
+                        <label for="tkw_radius" onclick="capacityChange()">Tankzug</label>
+                        <input type="radio" id="container_radius" name="tankradius" value="1.25"
+                            onclick="capacityChange()">
+                        <label for="container_radius" onclick="capacityChange()">Container</label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td align="center">
+                    <input type="number" name="kapazitaet" id="capacity" placeholder="in Litern"
+                        onkeyup="capacityChange()">
+                </td>
+            </tr>
+        </table>
+        <hr>
+        <table id="table_menge" class="table">
+            <tr>
+                <td align="center">
+                    <span class="subtitle">Menge zu Laden</span>
+                    <br>
+                    <input id="input_masse" type="number" name="masse" placeholder="in kg">
+                </td>
+            </tr>
+        </table>
+        <hr>
+        <table id="table_product" class="table">
+            <tr>
+                <td colspan="2" align="center">
+                    <span class="subtitle">Dichte</span>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <div class="radio-wrapper">
+                        <input type="radio" id="dichten-liste" name="select_dichte" value="dichten-liste"
+                            onclick="setDichte()" checked="checked">
+                        <label for="dichten-liste" onclick="setDichte()">Dichtenliste</label>
+                        <input type="radio" id="dichten-manuell" name="select_dichte" value="dichten-manuell"
+                            onclick="setDichte()">
+                        <label for="dichten-manuell" onclick="setDichte()">Manuell</label>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td id="dichten-manuell-wrapper" colspan="2" style="display: none;">
+                    <input id="dichte" type="number" name="dichte" placeholder="in kg pro m&sup3;">
+                </td>
+                <td id="dichten-liste-wrapper" align="center" colspan="2">
+                    <select id="dichten_list" name="dichten_options">
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+
+        <br><br>
+        <input type="submit" value="H&ouml;hen anzeigen!">
+    </form>
+
+    <p><i><b>ACHTUNG!</b> F&uuml;r genaue Messungen m&ouml;glichst mittig messen.</i></p>
+    <p>Stand: <span id="datum-der-daten"></span></p>
+
+</body>
+
+</html>
